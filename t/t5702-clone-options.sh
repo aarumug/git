@@ -19,4 +19,20 @@ test_expect_success 'clone -o' '
 
 '
 
+test_expect_success 'redirected clone does not show progress' '
+
+	git clone "file://$(pwd)/parent" clone-redirected >out 2>err &&
+	! grep % err &&
+	test_i18ngrep ! "Checking connectivity" err
+
+'
+
+test_expect_success 'redirected clone -v does show progress' '
+
+	git clone --progress "file://$(pwd)/parent" clone-redirected-progress \
+		>out 2>err &&
+	grep % err
+
+'
+
 test_done
